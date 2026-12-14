@@ -1,0 +1,11 @@
+config.py
+Client_ID.txt
+Client_Secret.txt
+Авторизационные данные.txt
+*.txt
+!requirements.txt
+venv/
+__pycache__/
+*.pyc
+.idea/
+TEXT/
