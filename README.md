@@ -1,5 +1,7 @@
 # gigachat-rag-bot
 
+![CI](https://github.com/Dzh1n/gigachat-rag-bot/actions/workflows/ci.yml/badge.svg)
+
 Telegram-бот, который отвечает на вопросы по PDF-документу по принципу RAG. Ответы
 генерирует GigaChat, поиск по документу гибридный: векторный поиск по эмбеддингам GigaChat
 (база Chroma) и BM25. Каркас цепочки — LangChain 0.2.1, бот — aiogram 2.
