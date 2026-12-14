@@ -23,11 +23,11 @@ Telegram-бот, который отвечает на вопросы по PDF-д
 
 ## Установка
 
-Зависимости перечислены в `requirements.txt`, установка проверена на Python 3.10.
+Зависимости перечислены в `requirements.txt`, установка проверена на Python 3.10 в Ubuntu и Windows.
 
 ```bash
 pip install -r requirements.txt
-cp config.example.py config.py
+copy config.example.py config.py     # Linux и macOS: cp
 ```
 
 В `config.py` заполнить:
@@ -46,6 +46,9 @@ cp config.example.py config.py
 python GIGA_RAG.py
 ```
 
+На Linux и macOS перед запуском нужна переменная окружения `DISABLE_UVLOOP=1`
+(`DISABLE_UVLOOP=1 python GIGA_RAG.py`), иначе бот падает на импорте.
+
 Индекс строится при каждом запуске. Пока он строится, бот ещё не опрашивает Telegram,
 и сообщения, отправленные за это время, пропускаются.
 
@@ -62,7 +65,7 @@ python GIGA_RAG.py
 ## Автопроверка
 
 ```bash
-python tests/run_tests.py
+python tests/run_tests.py     # Linux и macOS: с DISABLE_UVLOOP=1 перед командой
 ```
 
 Тесту не нужны ключи и сеть: GigaChat заменён заглушками, документ генерируется
@@ -82,8 +85,10 @@ python tests/run_tests.py
 
 - Векторная база хранится в памяти. При каждом запуске все фрагменты получают
   эмбеддинги заново, это время и запросы к API.
-- Документ в репозиторий не входит. `WAY_FILE` по умолчанию задан как Windows-путь,
-  для Linux путь в `config.py` нужно поменять.
+- Документ в репозиторий не входит, путь к нему задаётся в `WAY_FILE`.
+- На Linux и macOS зависимость chromadb `uvicorn[standard]` подтягивает uvloop, aiogram 2
+  делает его циклом событий, а `nest_asyncio` в `GIGA_RAG.py` с ним не работает. Поэтому
+  там нужен `DISABLE_UVLOOP=1`. В Windows uvloop не устанавливается.
 - Ответ модели ничем не проверяется: промпт требует отвечать только по контексту,
   но модель может ошибаться.
 - В `Try-txt2.py` путь к документу и ключ заданы заглушками.
